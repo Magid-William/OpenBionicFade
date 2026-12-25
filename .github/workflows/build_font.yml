@@ -24,6 +24,8 @@ jobs:
           python-version: '3.12'
       - run: pip install fonttools
       - run: python -m pipeline build --profile web_mix
+        env:
+          PYTHONPATH: src
       - uses: actions/upload-artifact@v4
         with:
           name: mix-font-web_mix
