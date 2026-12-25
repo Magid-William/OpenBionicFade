@@ -1,4 +1,4 @@
-# Intro
+# mix-font
 
 Mix is a font for English text.
 Mix shows silent letters in a pale color.
@@ -6,7 +6,7 @@ Mix shows the first letter of each word in bold.
 Copy and search give the exact text that you type.
 Letter widths do not change.
 
-![Mix font example in dark mode](assets/mix-dark.jpg)
+![Mix in light mode](assets/mix-light.jpg)
 
 ## Table of contents
 
