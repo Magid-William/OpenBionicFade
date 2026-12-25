@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Local scratch and debug scripts (not part of the project)
+check_*.py
+debug_*.py
+process_*.py
+prep_repo.py
+finalize.py
+download_*.py
+download_*.ps1
+test_*.py
+verify_*.py
+
+# Downloaded upstream archives. Get them again from the links in
+# README.md (Acknowledgment) if you need to rebuild the fonts.
+data/geist_fonts/
+data/geist_fonts_v2/
+data/CMUdict-master/
+
+# Source master fonts (SIL Open Font License). Download Geist Regular
+# and Geist Bold to rebuild; built Mix fonts are committed.
+build/fonts/Geist-Regular.ttf
+build/fonts/Geist-Bold.ttf
+build/fonts/Geist\[wght\].ttf
+build/fonts/Mix-Test.ttf
+build/fonts/Mix-*.woff2
+
+# Local proof renders. README images live in assets/.
+build/proofs/

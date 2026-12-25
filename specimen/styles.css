@@ -1,0 +1,163 @@
+/* Font Mix Specimen Styles */
+
+/* @font-face for the mix font */
+@font-face {
+    font-family: 'Mix';
+    src: url('../build/fonts/Mix-web_mix.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* @font-palette-values for COLR v0 palette overrides */
+@font-palette-values --mix-fade {
+    font-family: 'Mix';
+    base-palette: 0;
+    override-colors: 0 rgb(30 30 30 / 0.45);
+}
+
+@font-palette-values --mix-fade-dark {
+    font-family: 'Mix';
+    base-palette: 0;
+    override-colors: 0 rgb(224 224 224 / 0.45);
+}
+
+/* Apply the font and palette */
+body {
+    font-family: 'Mix', sans-serif;
+    font-palette: --mix-fade;
+    font-feature-settings: "calt" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0;
+}
+
+body.dark {
+    font-palette: --mix-fade-dark;
+}
+
+/* Web profile default: fixation on, fade active */
+body.mix-web {
+    font-feature-settings: "calt" 1, "kern" 1, "locl" 1, "fast" 1;
+}
+
+/* Fade alpha slider control via CSS custom property */
+body {
+    --fade-alpha: 0.45;
+}
+
+/* Fixation toggle */
+body.fixation-on {
+    font-feature-settings: "calt" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0, "fast" 1;
+}
+
+body.fixation-off {
+    font-feature-settings: "calt" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    body {
+        transition: font-palette 0s !important;
+    }
+    .fade-slider {
+        appearance: none;
+        background: linear-gradient(var(--fade-alpha), var(--fade-alpha));
+    }
+}
+
+/* Dark mode */
+body.dark {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+body.dark .sample-text {
+    color: #e0e0e0;
+}
+
+body.light {
+    background-color: #f5f5f5;
+    color: #202020;
+}
+
+body.light .sample-text {
+    color: #202020;
+}
+
+/* Comparison view */
+.comparison {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.comparison div {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Text areas */
+.text-areas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.text-areas textarea {
+    width: 100%;
+    padding: 8px;
+    font-family: 'Mix', monospace;
+    font-size: 16px;
+}
+
+/* Controls */
+.controls {
+    background: #f8f8f8;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.controls h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+/* Range input styling */
+.fade-slider {
+    width: 100%;
+    height: 8px;
+    -webkit-appearance: none;
+    background: #ddd;
+}
+
+.fade-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #333;
+    cursor: pointer;
+}
+
+/* Font family selector */
+.font-select {
+    padding: 8px;
+    margin-bottom: 16px;
+}
+
+/* Fade slider disabled state (master off, or mode has no silence) */
+.fade-slider:disabled {
+    opacity: 0.35;
+}
+
+/* Reduced-motion toggle */
+body.reduced-motion {
+    transition: none !important;
+}
+
+/* Sample text */
+.sample-text {
+    font-family: 'Mix', sans-serif;
+    min-height: 3em;
+    font-size: 22px;
+    line-height: 1.6;
+}

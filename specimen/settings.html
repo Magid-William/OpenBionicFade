@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Font Mix — 6 Settings</title>
+<style>
+  @font-face {
+    font-family: 'Mix';
+    src: url('../build/fonts/Mix-web_mix.ttf') format('truetype');
+    font-display: swap;
+  }
+  @font-palette-values --mix-light {
+    font-family: 'Mix';
+    base-palette: 0;
+    override-colors: 0 rgb(30 30 30 / 0.45);
+  }
+  @font-palette-values --mix-dark {
+    font-family: 'Mix';
+    base-palette: 0;
+    override-colors: 0 rgb(224 224 224 / 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; }
+  body {
+    font-family: 'Mix', sans-serif;
+    background: #f5f5f5;
+    color: #202020;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .setting {
+    padding: 48px 56px 56px;
+    font-palette: --mix-light;
+    border-bottom: 1px solid #ddd;
+  }
+  .setting.dark {
+    background: #111111;
+    color: #e0e0e0;
+    font-palette: --mix-dark;
+    border-bottom-color: #333;
+  }
+  .setting .label {
+    font-family: sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 28px;
+  }
+  .setting .phrase {
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.35;
+    margin: 0 0 20px;
+    overflow-wrap: break-word;
+  }
+
+  /* Per-setting OpenType features (quoted tags — "calt" 1, not calt=1) */
+  .s-mix   { font-feature-settings: "calt" 1, "fast" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+  .s-fade  { font-feature-settings: "calt" 1, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+  .s-fast  { font-feature-settings: "calt" 0, "fast" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+  .s-base  { font-feature-settings: "calt" 0, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+</style>
+</head>
+<body>
+
+  <!-- 1. Mix, light -->
+  <section class="setting s-mix">
+    <div class="label">1 · Mix — silent fade + fixation anchors (light)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 2. Fade only, light -->
+  <section class="setting s-fade">
+    <div class="label">2 · Fade only (light)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 3. Fast only, light -->
+  <section class="setting s-fast">
+    <div class="label">3 · Fast only — fixation anchors only (light)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 4. Base, light -->
+  <section class="setting s-base">
+    <div class="label">4 · Base — no effects (light)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 5. Mix, dark -->
+  <section class="setting s-mix dark">
+    <div class="label">5 · Mix — silent fade + fixation anchors (dark)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 6. Base, dark -->
+  <section class="setting s-base dark">
+    <div class="label">6 · Base — no effects (dark)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Mix Specimen</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Font Mix Specimen</h1>
+
+        <div class="controls">
+            <h2>Font Family</h2>
+            <select id="fontFamily">
+                <option value="mix">Mix (Silent + Fixation)</option>
+                <option value="fadeonly">Fade Only</option>
+                <option value="fastonly">Fast Only (fixation only)</option>
+                <option value="base">Base Font</option>
+            </select>
+
+            <h2>Fade Controls</h2>
+            <label>
+                Fade Alpha:
+                <input type="range" id="fadeAlpha" min="0" max="80" step="1" value="50">
+            </label>
+            <span id="fadeAlphaValue">50%</span>
+
+            <label>
+                <input type="checkbox" id="masterFade"> Master Fade Switch
+            </label>
+            <p>(Checked = silent letters faded at slider alpha; unchecked = solid)</p>
+
+            <h2>Fixation Controls</h2>
+            <label>
+                <input type="checkbox" id="fixationOn"> Fixation On/Off
+            </label>
+            <p>(Toggles "fast" feature)</p>
+
+            <h2>Theme</h2>
+            <label>
+                <input type="radio" name="theme" value="light" checked> Light
+            </label>
+            <label>
+                <input type="radio" name="theme" value="dark"> Dark
+            </label>
+
+            <label>
+                <input type="checkbox" id="reducedMotion"> Reduced Motion
+            </label>
+            <p>(Disables palette transitions)</p>
+        </div>
+
+        <h2>Comparison</h2>
+        <div class="comparison">
+            <div class="plain">Plain Text:</div>
+            <div class="shaped">Shaped Text:</div>
+        </div>
+
+        <div class="text-areas">
+            <textarea id="inputPlain" rows="3" placeholder="Type text here...">The quick brown fox</textarea>
+            <textarea id="inputShaped" rows="3" readonly>Shaped output will appear here</textarea>
+        </div>
+
+        <div class="sample-text" id="sampleText">
+            The quick brown fox jumps over the lazy dog. PATIENCE is a virtue. knight walk sign psychology.
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

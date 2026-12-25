@@ -1,0 +1,30 @@
+# Named output profiles and feature-tag maps
+profile_web_mix:
+  name: "Mix-Web"
+  ttf_output: "build/fonts/Mix-Web.ttf"
+  woff2_output: "build/fonts/Mix-Web.woff2"
+  gsub_feature_map:
+    silence: ["calt", "rclt"]
+    fix: ["fast"]  # custom tag for web
+    calt_only: true  # FIX appended to calt for desktop
+
+profile_mix_desktop:
+  name: "Mix"
+  ttf_output: "build/fonts/Mix.ttf"
+  gsub_feature_map:
+    silence: ["calt", "rclt"]
+    fix: ["calt"]  # FIX appended after silence calt lookups
+
+profile_fade_only:
+  name: "FadeOnly"
+  ttf_output: "build/fonts/FadeOnly.ttf"
+  gsub_feature_map:
+    silence: ["calt", "rclt"]
+    fix: []  # no fixation
+
+profile_fast_only:
+  name: "FastOnly"
+  ttf_output: "build/fonts/FastOnly.ttf"
+  gsub_feature_map:
+    silence: []
+    fix: ["calt"]  # fixation only
