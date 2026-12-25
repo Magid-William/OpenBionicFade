@@ -181,6 +181,14 @@ Mix uses two projects as masters and data sources.
   Dictionary page: https://www.speech.cs.cmu.edu/cmu_lex/0.7b/
 - SIL International — the author of the Open Font License.
   License text: https://openfontlicense.org
+- OpenBionic — an open project with the same reading idea.
+  Mix takes the idea only.
+  Mix does not copy code or font files from OpenBionic.
+  Project: https://github.com/qwerzl/OpenBionic
+
+Bionic Reading is a trademark of its owner.
+This project has no connection with that owner.
+This project does not use the Bionic Reading font or method.
 
 # License
 
