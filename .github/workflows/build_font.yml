@@ -23,6 +23,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install fonttools
+      - run: pip install -e .
+      - name: Download Geist masters
+        run: |
+          curl -L -o geist.zip https://github.com/vercel/geist-font/releases/latest/download/geist-font.zip
+          unzip -j geist.zip '**/Geist-Regular.ttf' '**/Geist-Bold.ttf' -d build/fonts
       - run: python -m pipeline build --profile web_mix
         env:
           PYTHONPATH: src
