@@ -1,0 +1,37 @@
+name: Build Font
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Profile to build (web_mix, mix_desktop, fade_only, fast_only)'
+        default: 'web_mix'
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install fonttools
+      - env:
+          PYTHONPATH: src
+        run: python -m pipeline build --profile ${{ github.event.inputs.profile || 'web_mix' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mix-font-${{ github.event.inputs.profile || 'web_mix' }}
+          path: |
+            build/fonts/Mix-${{ github.event.inputs.profile || 'web_mix' }}.ttf
+            build/fonts/*.ttf
+            build/fonts/OFL.txt
+            README.md
+            LICENSE
