@@ -7,14 +7,14 @@ document.addEventListener('DOMContentLoaded', function() {
     let mode = 'full';          // 'full' | 'fadeonly' | 'fastonly' | 'base'
     let fadeAlpha = 50;        // slider value, 0-80 (%)
     let masterFade = true;     // checked: faded at slider alpha; unchecked: solid
-    let fixationOn = true;     // toggles the "fast" feature where the mode has fixation
+    let fixationMode = 'prop'; // 'prop' (proportional) | 'first' (first letter) | 'off'
 
     // Cache references
     const fontSelect = document.getElementById('fontFamily');
     const fadeAlphaInput = document.getElementById('fadeAlpha');
     const fadeAlphaValue = document.getElementById('fadeAlphaValue');
     const masterFadeCheckbox = document.getElementById('masterFade');
-    const fixationCheckbox = document.getElementById('fixationOn');
+    const fixModeSelect = document.getElementById('fixMode');
     const themeRadios = document.querySelectorAll('input[name="theme"]');
     const reducedMotionCheckbox = document.getElementById('reducedMotion');
     const inputPlain = document.getElementById('inputPlain');
@@ -30,14 +30,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function apply() {
         const silenceOn = modeHasSilence();
-        const fixOn = modeHasFixation() && fixationOn;
+        const fixOn = modeHasFixation();
 
         // CSS font-feature-settings requires quoted tags: "calt" 1 (not calt=1);
         // an unquoted value is invalid and Chrome silently drops the declaration.
+        // Never enable "prop" and "fast" together: proportional wins.
         const features = [
             '"kern" 1', '"locl" 1', '"liga" 0', '"clig" 0',
             '"calt" ' + (silenceOn ? 1 : 0),
-            '"fast" ' + (fixOn ? 1 : 0),
+            '"prop" ' + (fixOn && fixationMode === 'prop' ? 1 : 0),
+            '"fast" ' + (fixOn && fixationMode === 'first' ? 1 : 0),
         ];
         document.body.style.fontFeatureSettings = features.join(', ');
         document.body.dataset.mode = mode;
@@ -90,9 +92,9 @@ document.addEventListener('DOMContentLoaded', function() {
         apply();
     });
 
-    // Fixation on/off
-    fixationCheckbox.addEventListener('change', function() {
-        fixationOn = this.checked;
+    // Fixation mode: proportional | first letter | off
+    fixModeSelect.addEventListener('change', function() {
+        fixationMode = this.value;
         apply();
     });
 
@@ -116,7 +118,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Initial state: sync control UI with the state variables, then apply.
-    fixationCheckbox.checked = fixationOn;
+    fixModeSelect.value = fixationMode;
     masterFadeCheckbox.checked = masterFade;
     document.body.classList.add('light');
     const defaultText = 'The quick brown fox jumps over the lazy dog. PATIENCE is a virtue. knight walk sign psychology.';

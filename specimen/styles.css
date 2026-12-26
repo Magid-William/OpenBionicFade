@@ -154,6 +154,49 @@ body.reduced-motion {
     transition: none !important;
 }
 
+/* Proportional bolding demo */
+.proportional-demo {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.word-ladder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+}
+
+.word-ladder li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.word-ladder li.wide {
+    flex-basis: 100%;
+}
+
+.proportional-demo .len {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.proportional-demo .word {
+    font-size: 20px;
+}
+
+.proportional-demo .silent-line {
+    margin-top: 16px;
+}
+
 /* Sample text */
 .sample-text {
     font-family: 'OpenBionicFade', sans-serif;

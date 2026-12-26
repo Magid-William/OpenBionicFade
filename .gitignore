@@ -13,6 +13,8 @@ download_*.py
 download_*.ps1
 test_*.py
 verify_*.py
+# ...but the real test suite under tests/ is tracked.
+!tests/test_*.py
 
 # Downloaded upstream archives. Get them again from the links in
 # README.md (Acknowledgment) if you need to rebuild the fonts.

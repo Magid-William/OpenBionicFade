@@ -2,7 +2,9 @@
 
 OpenBionicFade is a font for English text.
 OpenBionicFade shows silent letters in a pale color.
-OpenBionicFade shows the first letter of each word in bold.
+OpenBionicFade bolds the first 40% of each word, rounded up
+(`ceil(word length × 0.4)` letters, always leaving at least one letter
+plain; words longer than 24 letters bold the first 10).
 Copy and search give the exact text that you type.
 Letter widths do not change.
 
@@ -25,7 +27,7 @@ The letter e has no sound at the end of "virtue".
 
 A reader must know the sound of each word.
 Pale silent letters help the reader.
-A bold first letter shows the start of a word.
+Bold opening letters show the start of a word.
 The reader finds the start of each word fast.
 
 The font uses OpenType rules.
@@ -44,7 +46,7 @@ Settings 5 and 6 use a dark background.
 ## 1. OpenBionicFade, light
 
 Silent letters are pale.
-The first letter of each word is bold.
+The first 40% (rounded up) of each word is bold.
 
 ![OpenBionicFade in light mode](assets/openbionicfade-light.jpg)
 
@@ -57,7 +59,7 @@ No letter is bold.
 
 ## 3. Fast only, light
 
-The first letter of each word is bold.
+The first 40% (rounded up) of each word is bold.
 Silent letters have the normal color.
 
 ![Fast only in light mode](assets/openbionicfade-fast-light.jpg)
@@ -72,7 +74,7 @@ The text has the normal color and weight.
 ## 5. OpenBionicFade, dark
 
 Silent letters are pale.
-The first letter of each word is bold.
+The first 40% (rounded up) of each word is bold.
 The colors are correct on a dark background.
 
 ![OpenBionicFade in dark mode](assets/openbionicfade-dark.jpg)
@@ -114,7 +116,7 @@ The colors are correct on a dark background.
 body {
     font-family: 'OpenBionicFade', sans-serif;
     font-palette: --openbionicfade-light;
-    font-feature-settings: "calt" 1, "fast" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0;
+    font-feature-settings: "calt" 1, "prop" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0;
 }
 ```
 
@@ -123,7 +125,9 @@ body {
 Notes:
 
 - `"calt" 1` turns on the silent-letter fade.
-- `"fast" 1` turns on the bold first letters.
+- `"prop" 1` turns on the proportional bolding (first 40% of each word).
+- `"fast" 1` turns on first-letter-only bolding instead.
+- Do not turn on both `"prop"` and `"fast"` (proportional wins).
 - Set a value to `0` to turn off that effect.
 
 ## For a desktop computer
@@ -131,15 +135,17 @@ Notes:
 1. Download one font file from the `build/fonts` folder.
    - `OpenBionicFade.ttf` gives both effects.
    - `OpenBionicFadeFadeOnly.ttf` gives pale silent letters only.
-   - `OpenBionicFadeFastOnly.ttf` gives bold first letters only.
+   - `OpenBionicFadeFastOnly.ttf` gives proportional bolding only.
 2. Install the font file with your operating system:
    - Windows: right-click the file. Select "Install".
    - macOS: open the file. Select "Install Font".
    - Linux: copy the file to `~/.local/share/fonts`. Run `fc-cache -f`.
 3. Select the font in your editor.
 
-Desktop apps use the `calt` feature for both effects.
-Web pages can also use the separate `fast` feature.
+Desktop apps use the `calt` feature for both effects (proportional
+bolding is built into `calt` there).
+Web pages can instead choose between the separate `prop` (proportional)
+and `fast` (first letter only) features.
 
 ## To build from source
 
