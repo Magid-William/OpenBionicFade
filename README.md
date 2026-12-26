@@ -3,7 +3,8 @@
 OpenBionicFade is a font for English text.  
 It shows silent letters in a pale color.  
 It bolds the first 40% of each word, rounded up  
-(`ceil(word length × 0.4)` letters, always leaving at least one letter plain; words longer than 24 letters bold the first 10).  
+(`ceil(word length × 0.4)` letters, always leaving at least one letter plain;  
+words longer than 24 letters bold the first 10).  
 Copy and search give the exact text that you type.  
 
 Letter widths do not change.  
