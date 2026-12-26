@@ -1,4 +1,4 @@
-![OpenBionicFade logo](https://github.com/user-attachments/assets/fbb7853f-fb19-4aa2-afe2-ff49bd77a3da)
+# OpenBionicFade
 
 OpenBionicFade is a font for English text.
 OpenBionicFade shows silent letters in a pale color.
