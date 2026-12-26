@@ -1,12 +1,12 @@
 # OpenBionicFade
 
-OpenBionicFade is a font for English text.
-OpenBionicFade shows silent letters in a pale color.
-OpenBionicFade bolds the first 40% of each word, rounded up
-(`ceil(word length × 0.4)` letters, always leaving at least one letter
-plain; words longer than 24 letters bold the first 10).
-Copy and search give the exact text that you type.
-Letter widths do not change.
+OpenBionicFade is a font for English text.  
+It shows silent letters in a pale color.  
+It bolds the first 40% of each word, rounded up  
+(`ceil(word length × 0.4)` letters, always leaving at least one letter plain; words longer than 24 letters bold the first 10).  
+Copy and search give the exact text that you type.  
+
+Letter widths do not change.  
 
 ![OpenBionicFade in light mode](assets/openbionicfade-light.jpg)
 
@@ -20,68 +20,68 @@ Letter widths do not change.
 
 # Why
 
-Some letters have no sound.
-The letter k has no sound in "knight".
-The letter g has no sound in "sign".
-The letter e has no sound at the end of "virtue".
+Some letters have no sound.  
+The letter k has no sound in "knight".  
+The letter g has no sound in "sign".  
+The letter e has no sound at the end of "virtue".  
 
-A reader must know the sound of each word.
-Pale silent letters help the reader.
-Bold opening letters show the start of a word.
-The reader finds the start of each word fast.
+A reader must know the sound of each word.  
+Pale silent letters help the reader.  
+Bold opening letters show the start of a word.  
+The reader finds the start of each word fast.  
 
-The font uses OpenType rules.
-The browser or the editor applies the rules.
-No JavaScript is necessary.
-The text stays normal text.
-You can copy the text and paste the text.
-You get the exact words that you typed.
+The font uses OpenType rules.  
+The browser or the editor applies the rules.  
+No JavaScript is necessary.  
+The text stays normal text.  
+You can copy the text and paste the text.  
+You get the exact words that you typed.  
 
 # Variance
 
-The font has six settings.
-Settings 1 to 4 use a light background.
+The font has six settings.  
+Settings 1 to 4 use a light background.  
 Settings 5 and 6 use a dark background.
 
 ## 1. OpenBionicFade, light
 
-Silent letters are pale.
+Silent letters are pale.  
 The first 40% (rounded up) of each word is bold.
 
 ![OpenBionicFade in light mode](assets/openbionicfade-light.jpg)
 
 ## 2. Fade only, light
 
-Silent letters are pale.
+Silent letters are pale.  
 No letter is bold.
 
 ![Fade only in light mode](assets/openbionicfade-fade-light.jpg)
 
 ## 3. Fast only, light
 
-The first 40% (rounded up) of each word is bold.
+The first 40% (rounded up) of each word is bold.  
 Silent letters have the normal color.
 
 ![Fast only in light mode](assets/openbionicfade-fast-light.jpg)
 
 ## 4. Base, light
 
-No effect is active.
+No effect is active.  
 The text has the normal color and weight.
 
 ![Base font in light mode](assets/openbionicfade-base-light.jpg)
 
 ## 5. OpenBionicFade, dark
 
-Silent letters are pale.
-The first 40% (rounded up) of each word is bold.
+Silent letters are pale.  
+The first 40% (rounded up) of each word is bold.  
 The colors are correct on a dark background.
 
 ![OpenBionicFade in dark mode](assets/openbionicfade-dark.jpg)
 
 ## 6. Base, dark
 
-No effect is active.
+No effect is active.  
 The colors are correct on a dark background.
 
 ![Base font in dark mode](assets/openbionicfade-base-dark.jpg)
@@ -142,14 +142,14 @@ Notes:
    - Linux: copy the file to `~/.local/share/fonts`. Run `fc-cache -f`.
 3. Select the font in your editor.
 
-Desktop apps use the `calt` feature for both effects (proportional
-bolding is built into `calt` there).
-Web pages can instead choose between the separate `prop` (proportional)
-and `fast` (first letter only) features.
+Desktop apps use the `calt` feature for both effects (proportional  
+bolding is built into `calt` there).  
+Web pages can instead choose between the separate `prop` (proportional)  
+and `fast` (first letter only) features.  
 
 ## To build from source
 
-You need Python 3.12 or later.
+You need Python 3.12 or later.  
 You need the `fontTools` package.
 
 1. Clone this repository.
@@ -171,44 +171,43 @@ Profiles:
 - `fade_only` builds `OpenBionicFadeFadeOnly.ttf`.
 - `fast_only` builds `OpenBionicFadeFastOnly.ttf`.
 
-To see the specimen page, run `python start_server.py`.
+To see the specimen page, run `python start_server.py`.  
 Open `http://localhost:8080/specimen/index.html` in your browser.
 
 # Acknowledgment
 
 OpenBionicFade uses two projects as masters and data sources.
 
-- Geist font — the base typeface for OpenBionicFade.
-  Regular and Bold outlines come from Geist.
+- Geist font — the base typeface for OpenBionicFade.  
+  Regular and Bold outlines come from Geist.  
   Project: https://github.com/vercel/geist-font
-- CMUdict — the pronunciation dictionary of Carnegie Mellon University.
-  The dictionary file is in `data/cmudict-0.7b.txt`.
-  Project: https://github.com/cmusphinx/cmudict
+- CMUdict — the pronunciation dictionary of Carnegie Mellon University.  
+  The dictionary file is in `data/cmudict-0.7b.txt`.  
+  Project: https://github.com/cmusphinx/cmudict  
   Dictionary page: https://www.speech.cs.cmu.edu/cmu_lex/0.7b/
-- SIL International — the author of the Open Font License.
-  License text: https://openfontlicense.org
-- OpenBionic — an open project with the same reading idea.
-  OpenBionicFade takes the idea only.
-  OpenBionicFade does not copy code or font files from OpenBionic.
-  Project: https://github.com/qwerzl/OpenBionic
+- SIL International — the author of the Open Font License.  
+  License text: https://openfontlicense.org  
+- OpenBionic — an open project with the same reading idea.  
+  OpenBionicFade takes the idea only.  
+  OpenBionicFade does not copy code or font files from OpenBionic.  
+  Project: https://github.com/qwerzl/OpenBionic  
 
-Bionic Reading is a trademark of its owner.
-This project has no connection with that owner.
-This project does not use the Bionic Reading font or method.
+Bionic Reading is a trademark of its owner.  
+This project has no connection with that owner.  
+This project does not use the Bionic Reading font or method.  
 
 # License
 
-This repository has three licenses.
-Each file set has its own license.
+This repository has three licenses.  
+Each file set has its own license.  
 
-- Code and specimen pages: MIT License. See the `LICENSE` file.
-- Font files in `build/fonts`: SIL Open Font License, Version 1.1.
-  See `licenses/OFL.txt`.
-  The license permits use and modification of the font.
-  The license requires a new name for a modified font.
-  The new name is OpenBionicFade.
-- Dictionary data in `data/cmudict-0.7b.txt`: CMUdict license from
-  Carnegie Mellon University. See `licenses/CMUdict-LICENSE.txt`.
+- Code and specimen pages: MIT License. See the `LICENSE` file.  
+- Font files in `build/fonts`: SIL Open Font License, Version 1.1.  
+  See `licenses/OFL.txt`.  
+  The license permits use and modification of the font.  
+  The license requires a new name for a modified font.  
+- Dictionary data in `data/cmudict-0.7b.txt`: CMUdict license from  
+  Carnegie Mellon University. See `licenses/CMUdict-LICENSE.txt`.  
 
 You can use, study, modify, and share this project.
 You must keep the license texts with the files.
