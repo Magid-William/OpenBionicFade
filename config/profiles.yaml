@@ -1,0 +1,30 @@
+# Named output profiles and feature-tag maps
+profile_web:
+  name: "OpenBionicFade-Web"
+  ttf_output: "build/fonts/OpenBionicFade-web.ttf"
+  woff2_output: "build/fonts/OpenBionicFade-Web.woff2"
+  gsub_feature_map:
+    silence: ["calt", "rclt"]
+    fix: ["fast", "prop"]  # fast = first letter only, prop = proportional
+    calt_only: false
+
+profile_desktop:
+  name: "OpenBionicFade"
+  ttf_output: "build/fonts/OpenBionicFade.ttf"
+  gsub_feature_map:
+    silence: ["calt", "rclt"]
+    fix: ["calt (prop)", "fast", "prop"]  # prop FIX appended after silence calt lookups
+
+profile_fade_only:
+  name: "OpenBionicFadeFadeOnly"
+  ttf_output: "build/fonts/OpenBionicFadeFadeOnly.ttf"
+  gsub_feature_map:
+    silence: ["calt", "rclt"]
+    fix: []  # no fixation
+
+profile_fast_only:
+  name: "OpenBionicFadeFastOnly"
+  ttf_output: "build/fonts/OpenBionicFadeFastOnly.ttf"
+  gsub_feature_map:
+    silence: []
+    fix: ["calt (prop)", "fast", "prop"]  # fixation only

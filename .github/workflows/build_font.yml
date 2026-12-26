@@ -1,0 +1,50 @@
+name: Build Font
+
+on:
+  push:
+    branches: [ main, ci-fix ]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Profile to build (web, desktop, fade_only, fast_only)'
+        default: 'web'
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install package (editable)
+        run: |
+          pip install --upgrade setuptools>=64.0.0 wheel
+          pip install -e .
+      - name: Download Geist masters
+        run: |
+          curl -fL -o geist.zip https://github.com/vercel/geist-font/releases/download/v1.10.0/geist-font-v1.10.0.zip
+          unzip -q geist.zip -d geist_dl
+          mkdir -p build/fonts
+          find geist_dl -name 'Geist-Regular.ttf' -exec cp {} build/fonts/ \;
+          find geist_dl -name 'Geist-Bold.ttf' -exec cp {} build/fonts/ \;
+          ls -l build/fonts/
+          test -s build/fonts/Geist-Regular.ttf
+          test -s build/fonts/Geist-Bold.ttf
+      - run: python -m pipeline build --profile web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openbionicfade-web
+          if-no-files-found: error
+          path: |
+            build/fonts/OpenBionicFade-web.ttf
+            build/fonts/*.woff2
+            build/fonts/*.ttf
+            build/fonts/OFL.txt
+            README.md
+            LICENSE
