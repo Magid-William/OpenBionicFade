@@ -1,6 +1,8 @@
-# OpenBionicFade
+<img width="372" height="55.5" alt="image" src="https://github.com/user-attachments/assets/48058b2b-5749-4fcd-b016-082de2f518e9" />
 
-OpenBionicFade is a font for English text.  
+---
+
+Open**Bio**nicFad*e* is a font for English text.  
 It shows silent letters in a pale color.  
 It bolds the first 40% of each word, rounded up  
 (`ceil(word length × 0.4)` letters, always leaving at least one letter plain;  
