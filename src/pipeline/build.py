@@ -191,6 +191,27 @@ def _add_glyphs(font, bold):
         new_names.append(f"{ch}.dim")
 
         fix = copy.deepcopy(bold["glyf"][ch])
+        if fix.isComposite():
+            # Deepcopy only carries component references (by glyph name).
+            # In this Regular-based font those names resolve to Regular
+            # component outlines, so composite letters (i, j in Geist)
+            # would silently stay regular weight. Expand the Bold
+            # outline to a simple glyph instead.
+            bold_glyf = bold["glyf"]
+            coords, end_pts, flags = fix.getCoordinates(bold_glyf)
+            expanded = Glyph()
+            try:
+                from fontTools.ttLib.tables.ttProgram import TtfProgram
+            except ImportError:  # older fontTools: class is named Program
+                from fontTools.ttLib.tables.ttProgram import Program as TtfProgram
+
+            expanded.program = TtfProgram()  # no hinting bytecode
+            expanded.numberOfContours = len(end_pts)
+            expanded.coordinates = coords
+            expanded.endPtsOfContours = list(end_pts)
+            expanded.flags = list(flags)
+            expanded.recalcBounds(glyf)
+            fix = expanded
         glyf[f"{ch}.fix"] = fix
         # Bold outline, but advance/LSB from Regular so layout never changes.
         hmtx[f"{ch}.fix"] = (hmtx[ch][0], hmtx[ch][1])
