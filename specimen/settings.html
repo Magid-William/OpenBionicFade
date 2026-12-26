@@ -1,111 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenBionicFade — 6 Settings</title>
-<style>
-  @font-face {
-    font-family: 'OpenBionicFade';
-    src: url('../build/fonts/OpenBionicFade-web.ttf') format('truetype');
-    font-display: swap;
-  }
-  @font-palette-values --openbionicfade-light {
-    font-family: 'OpenBionicFade';
-    base-palette: 0;
-    override-colors: 0 rgb(30 30 30 / 0.45);
-  }
-  @font-palette-values --openbionicfade-dark {
-    font-family: 'OpenBionicFade';
-    base-palette: 0;
-    override-colors: 0 rgb(224 224 224 / 0.45);
-  }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; overflow-x: hidden; }
-  body {
-    font-family: 'OpenBionicFade', sans-serif;
-    background: #f5f5f5;
-    color: #202020;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .setting {
-    padding: 48px 56px 56px;
-    font-palette: --openbionicfade-light;
-    border-bottom: 1px solid #ddd;
-  }
-  .setting.dark {
-    background: #111111;
-    color: #e0e0e0;
-    font-palette: --openbionicfade-dark;
-    border-bottom-color: #333;
-  }
-  .setting .label {
-    font-family: sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    opacity: 0.55;
-    margin-bottom: 28px;
-  }
-  .setting .phrase {
-    font-size: clamp(28px, 3.2vw, 44px);
-    line-height: 1.35;
-    margin: 0 0 20px;
-    overflow-wrap: break-word;
-  }
-
-  /* Per-setting OpenType features (quoted tags — "calt" 1, not calt=1) */
-  .s-openbionicfade   { font-feature-settings: "calt" 1, "fast" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
-  .s-fade  { font-feature-settings: "calt" 1, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
-  .s-fast  { font-feature-settings: "calt" 0, "fast" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
-  .s-base  { font-feature-settings: "calt" 0, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenBionicFade Specimen</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="container">
+        <h1>OpenBionicFade Specimen</h1>
 
-  <!-- 1. OpenBionicFade, light -->
-  <section class="setting s-openbionicfade">
-    <div class="label">1 · OpenBionicFade — silent fade + fixation anchors (light)</div>
-    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
-    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
-  </section>
+        <div class="controls">
+            <h2>Font Family</h2>
+            <select id="fontFamily">
+                <option value="full">OpenBionicFade (Silent + Fixation)</option>
+                <option value="fadeonly">Fade Only</option>
+                <option value="fastonly">Fast Only (fixation only)</option>
+                <option value="base">Base Font</option>
+            </select>
 
-  <!-- 2. Fade only, light -->
-  <section class="setting s-fade">
-    <div class="label">2 · Fade only (light)</div>
-    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
-    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
-  </section>
+            <h2>Fade Controls</h2>
+            <label>
+                Fade Alpha:
+                <input type="range" id="fadeAlpha" min="0" max="80" step="1" value="50">
+            </label>
+            <span id="fadeAlphaValue">50%</span>
 
-  <!-- 3. Fast only, light -->
-  <section class="setting s-fast">
-    <div class="label">3 · Fast only — fixation anchors only (light)</div>
-    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
-    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
-  </section>
+            <label>
+                <input type="checkbox" id="masterFade"> Master Fade Switch
+            </label>
+            <p>(Checked = silent letters faded at slider alpha; unchecked = solid)</p>
 
-  <!-- 4. Base, light -->
-  <section class="setting s-base">
-    <div class="label">4 · Base — no effects (light)</div>
-    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
-    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
-  </section>
+            <h2>Fixation Controls</h2>
+            <label>
+                Fixation mode:
+                <select id="fixMode">
+                    <option value="prop" selected>Proportional (first 40%)</option>
+                    <option value="first">First letter only</option>
+                    <option value="off">Off</option>
+                </select>
+            </label>
+            <p>("prop" = proportional bolding, "fast" = first letter only)</p>
 
-  <!-- 5. OpenBionicFade, dark -->
-  <section class="setting s-openbionicfade dark">
-    <div class="label">5 · OpenBionicFade — silent fade + fixation anchors (dark)</div>
-    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
-    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
-  </section>
+            <h2>Theme</h2>
+            <label>
+                <input type="radio" name="theme" value="light" checked> Light
+            </label>
+            <label>
+                <input type="radio" name="theme" value="dark"> Dark
+            </label>
 
-  <!-- 6. Base, dark -->
-  <section class="setting s-base dark">
-    <div class="label">6 · Base — no effects (dark)</div>
-    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
-    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
-  </section>
+            <label>
+                <input type="checkbox" id="reducedMotion"> Reduced Motion
+            </label>
+            <p>(Disables palette transitions)</p>
+        </div>
 
+        <section class="proportional-demo">
+            <h2>Proportional Bolding</h2>
+            <p>
+                The first <strong>ceil(word length &times; 0.4)</strong> letters of each
+                word are bold &mdash; so longer words get a longer bold opening &mdash;
+                always leaving at least one letter plain. A single-letter word is
+                bolded whole, and words longer than 24 letters bold the first 10.
+                Silent letters stay pale and count toward the word length:
+                in <em>knight</em> the pale k takes the first slot, so <em>ni</em> is bold.
+                Choose &ldquo;First letter only&rdquo; or &ldquo;Off&rdquo; under Fixation
+                above to compare against the other modes.
+            </p>
+            <ul class="word-ladder">
+                <li><span class="len">1 letter &middot; 1 bold</span><span class="word">a</span></li>
+                <li><span class="len">2 letters &middot; 1 bold</span><span class="word">an</span></li>
+                <li><span class="len">3 letters &middot; 2 bold</span><span class="word">cat</span></li>
+                <li><span class="len">4 letters &middot; 2 bold</span><span class="word">read</span></li>
+                <li><span class="len">5 letters &middot; 2 bold</span><span class="word">hello</span></li>
+                <li><span class="len">6 letters &middot; 3 bold</span><span class="word">sunset</span></li>
+                <li><span class="len">7 letters &middot; 3 bold</span><span class="word">reading</span></li>
+                <li><span class="len">8 letters &middot; 4 bold</span><span class="word">precious</span></li>
+                <li><span class="len">9 letters &middot; 4 bold</span><span class="word">wonderful</span></li>
+                <li><span class="len">10 letters &middot; 4 bold</span><span class="word">helicopter</span></li>
+                <li><span class="len">11 letters &middot; 5 bold</span><span class="word">information</span></li>
+                <li><span class="len">12 letters &middot; 5 bold</span><span class="word">relationship</span></li>
+                <li class="wide"><span class="len">20 letters &middot; 8 bold</span><span class="word">internationalization</span></li>
+                <li class="wide"><span class="len">29 letters &middot; 10 bold (over the 24-letter cap)</span><span class="word">floccinaucinihilipilification</span></li>
+            </ul>
+            <p class="silent-line">
+                <span class="len">Silent letters stay pale:</span>
+                <span class="word">knight sign psychology virtue</span>
+            </p>
+        </section>
+
+        <h2>Comparison</h2>
+        <div class="comparison">
+            <div class="plain">Plain Text:</div>
+            <div class="shaped">Shaped Text:</div>
+        </div>
+
+        <div class="text-areas">
+            <textarea id="inputPlain" rows="3" placeholder="Type text here...">The quick brown fox</textarea>
+            <textarea id="inputShaped" rows="3" readonly>Shaped output will appear here</textarea>
+        </div>
+
+        <div class="sample-text" id="sampleText">
+            The quick brown fox jumps over the lazy dog. PATIENCE is a virtue. knight walk sign psychology.
+        </div>
+    </div>
+
+    <script src="app.js"></script>
 </body>
 </html>
