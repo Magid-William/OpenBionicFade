@@ -21,9 +21,9 @@ Letter widths do not change.
 # Why
 
 Some letters have no sound.  
-The letter k has no sound in "knight".  
-The letter g has no sound in "sign".  
-The letter e has no sound at the end of "virtue".  
+The letter `k` has no sound in "knight".  
+The letter `g` has no sound in "sign".  
+The letter `e` has no sound at the end of "virtue".  
 
 A reader must know the sound of each word.  
 Pale silent letters help the reader.  
@@ -40,8 +40,8 @@ You get the exact words that you typed.
 # Variance
 
 The font has six settings.  
-Settings 1 to 4 use a light background.  
-Settings 5 and 6 use a dark background.
+Settings `1` to `4` use a light background.  
+Settings `5` and `6` use a dark background.
 
 ## 1. OpenBionicFade, light
 
