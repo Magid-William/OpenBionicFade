@@ -1,12 +1,12 @@
-# mix-font
+# OpenBionicFade
 
-Mix is a font for English text.
-Mix shows silent letters in a pale color.
-Mix shows the first letter of each word in bold.
+OpenBionicFade is a font for English text.
+OpenBionicFade shows silent letters in a pale color.
+OpenBionicFade shows the first letter of each word in bold.
 Copy and search give the exact text that you type.
 Letter widths do not change.
 
-![Mix in light mode](assets/mix-light.jpg)
+![OpenBionicFade in light mode](assets/openbionicfade-light.jpg)
 
 ## Table of contents
 
@@ -41,79 +41,79 @@ The font has six settings.
 Settings 1 to 4 use a light background.
 Settings 5 and 6 use a dark background.
 
-## 1. Mix, light
+## 1. OpenBionicFade, light
 
 Silent letters are pale.
 The first letter of each word is bold.
 
-![Mix in light mode](assets/mix-light.jpg)
+![OpenBionicFade in light mode](assets/openbionicfade-light.jpg)
 
 ## 2. Fade only, light
 
 Silent letters are pale.
 No letter is bold.
 
-![Fade only in light mode](assets/fade-light.jpg)
+![Fade only in light mode](assets/openbionicfade-fade-light.jpg)
 
 ## 3. Fast only, light
 
 The first letter of each word is bold.
 Silent letters have the normal color.
 
-![Fast only in light mode](assets/fast-light.jpg)
+![Fast only in light mode](assets/openbionicfade-fast-light.jpg)
 
 ## 4. Base, light
 
 No effect is active.
 The text has the normal color and weight.
 
-![Base font in light mode](assets/base-light.jpg)
+![Base font in light mode](assets/openbionicfade-base-light.jpg)
 
-## 5. Mix, dark
+## 5. OpenBionicFade, dark
 
 Silent letters are pale.
 The first letter of each word is bold.
 The colors are correct on a dark background.
 
-![Mix in dark mode](assets/mix-dark.jpg)
+![OpenBionicFade in dark mode](assets/openbionicfade-dark.jpg)
 
 ## 6. Base, dark
 
 No effect is active.
 The colors are correct on a dark background.
 
-![Base font in dark mode](assets/base-dark.jpg)
+![Base font in dark mode](assets/openbionicfade-base-dark.jpg)
 
 # Installation
 
 ## For a web page
 
-1. Copy `Mix-web_mix.ttf` to your web server.
+1. Copy `OpenBionicFade-web.ttf` to your web server.
 2. Copy `build/fonts/OFL.txt` to your web server.
 3. Add this code to your CSS:
 
 ```css
 @font-face {
-    font-family: 'Mix';
-    src: url('Mix-web_mix.ttf') format('truetype');
+    font-family: 'OpenBionicFade';
+    src: url('OpenBionicFade-web.ttf') format('truetype');
     font-display: swap;
 }
 
-@font-palette-values --mix-light {
-    font-family: 'Mix';
+@font-palette-values --openbionicfade-light {
+    font-family: 'OpenBionicFade';
     base-palette: 0;
     override-colors: 0 rgb(30 30 30 / 0.45);
 }
 
-@font-palette-values --mix-dark {
-    font-family: 'Mix';
+@font-palette-values --openbionicfade-dark {
+    font-family: 'OpenBionicFade';
     base-palette: 0;
     override-colors: 0 rgb(224 224 224 / 0.45);
 }
 
 body {
-    font-family: 'Mix', sans-serif;
-    font-palette: --mix-light;
+    font-family: 'OpenBionicFade', sans-serif;
+    font-palette: --openbionicfade-light;
     font-feature-settings: "calt" 1, "fast" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0;
 }
 ```
@@ -129,9 +129,9 @@ Notes:
 ## For a desktop computer
 
 1. Download one font file from the `build/fonts` folder.
-   - `Mix.ttf` gives both effects.
-   - `FadeOnly.ttf` gives pale silent letters only.
-   - `FastOnly.ttf` gives bold first letters only.
+   - `OpenBionicFade.ttf` gives both effects.
+   - `OpenBionicFadeFadeOnly.ttf` gives pale silent letters only.
+   - `OpenBionicFadeFastOnly.ttf` gives bold first letters only.
 2. Install the font file with your operating system:
    - Windows: right-click the file. Select "Install".
    - macOS: open the file. Select "Install Font".
@@ -155,24 +155,24 @@ You need the `fontTools` package.
 5. Run one command:
 
 ```sh
-python -m pipeline build --profile web_mix
+python -m pipeline build --profile web
 ```
 
 Profiles:
 
-- `web_mix` builds `Mix-web_mix.ttf` for web pages.
-- `mix_desktop` builds `Mix.ttf` for desktop computers.
-- `fade_only` builds `FadeOnly.ttf`.
-- `fast_only` builds `FastOnly.ttf`.
+- `web` builds `OpenBionicFade-web.ttf` for web pages.
+- `desktop` builds `OpenBionicFade.ttf` for desktop computers.
+- `fade_only` builds `OpenBionicFadeFadeOnly.ttf`.
+- `fast_only` builds `OpenBionicFadeFastOnly.ttf`.
 
 To see the specimen page, run `python start_server.py`.
 Open `http://localhost:8080/specimen/index.html` in your browser.
 
 # Acknowledgment
 
-Mix uses two projects as masters and data sources.
+OpenBionicFade uses two projects as masters and data sources.
 
-- Geist font — the base typeface for Mix.
+- Geist font — the base typeface for OpenBionicFade.
   Regular and Bold outlines come from Geist.
   Project: https://github.com/vercel/geist-font
 - CMUdict — the pronunciation dictionary of Carnegie Mellon University.
@@ -182,8 +182,8 @@ Mix uses two projects as masters and data sources.
 - SIL International — the author of the Open Font License.
   License text: https://openfontlicense.org
 - OpenBionic — an open project with the same reading idea.
-  Mix takes the idea only.
-  Mix does not copy code or font files from OpenBionic.
+  OpenBionicFade takes the idea only.
+  OpenBionicFade does not copy code or font files from OpenBionic.
   Project: https://github.com/qwerzl/OpenBionic
 
 Bionic Reading is a trademark of its owner.
@@ -200,7 +200,7 @@ Each file set has its own license.
   See `licenses/OFL.txt`.
   The license permits use and modification of the font.
   The license requires a new name for a modified font.
-  The new name is Mix.
+  The new name is OpenBionicFade.
 - Dictionary data in `data/cmudict-0.7b.txt`: CMUdict license from
   Carnegie Mellon University. See `licenses/CMUdict-LICENSE.txt`.
 

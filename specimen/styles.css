@@ -1,38 +1,38 @@
-/* Font Mix Specimen Styles */
+/* OpenBionicFade Specimen Styles */
 
-/* @font-face for the mix font */
+/* @font-face for the OpenBionicFade */
 @font-face {
-    font-family: 'Mix';
-    src: url('../build/fonts/Mix-web_mix.ttf') format('truetype');
+    font-family: 'OpenBionicFade';
+    src: url('../build/fonts/OpenBionicFade-web.ttf') format('truetype');
     font-display: swap;
 }
 
 /* @font-palette-values for COLR v0 palette overrides */
-@font-palette-values --mix-fade {
-    font-family: 'Mix';
+@font-palette-values --openbionicfade-fade {
+    font-family: 'OpenBionicFade';
     base-palette: 0;
     override-colors: 0 rgb(30 30 30 / 0.45);
 }
 
-@font-palette-values --mix-fade-dark {
-    font-family: 'Mix';
+@font-palette-values --openbionicfade-fade-dark {
+    font-family: 'OpenBionicFade';
     base-palette: 0;
     override-colors: 0 rgb(224 224 224 / 0.45);
 }
 
 /* Apply the font and palette */
 body {
-    font-family: 'Mix', sans-serif;
-    font-palette: --mix-fade;
+    font-family: 'OpenBionicFade', sans-serif;
+    font-palette: --openbionicfade-fade;
     font-feature-settings: "calt" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0;
 }
 
 body.dark {
-    font-palette: --mix-fade-dark;
+    font-palette: --openbionicfade-fade-dark;
 }
 
 /* Web profile default: fixation on, fade active */
-body.mix-web {
+body.openbionicfade-web {
     font-feature-settings: "calt" 1, "kern" 1, "locl" 1, "fast" 1;
 }
 
@@ -105,7 +105,7 @@ body.light .sample-text {
 .text-areas textarea {
     width: 100%;
     padding: 8px;
-    font-family: 'Mix', monospace;
+    font-family: 'OpenBionicFade', monospace;
     font-size: 16px;
 }
 
@@ -156,7 +156,7 @@ body.reduced-motion {
 
 /* Sample text */
 .sample-text {
-    font-family: 'Mix', sans-serif;
+    font-family: 'OpenBionicFade', sans-serif;
     min-height: 3em;
     font-size: 22px;
     line-height: 1.6;

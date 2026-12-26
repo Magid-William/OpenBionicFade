@@ -1,4 +1,4 @@
-# Default configuration for the font mix project
+# Default configuration for the OpenBionicFade project
 base_family: "Geist"  # or "Inter" for alternate profile
 base_weight: "Regular"  # Regular (400) Bold (700)
 alpha_default: 115  # CPAL default alpha (0-255)

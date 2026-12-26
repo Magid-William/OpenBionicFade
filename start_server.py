@@ -19,7 +19,7 @@ Handler.protocol_version = "HTTP/1.0"
 
 with socketserver.TCPServer(("", PORT), Handler) as httpd:
     print(f"\n{'='*60}")
-    print(f"Font Mix Specimen Server")
+    print(f"OpenBionicFade Specimen Server")
     print(f"{'='*60}")
     print(f"Server running at http://localhost:{PORT}/")
     print(f"\nServing files from: {PROJECT_DIR}")

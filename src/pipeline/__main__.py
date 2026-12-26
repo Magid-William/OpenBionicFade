@@ -1,4 +1,4 @@
-"""Allow running as: python -m pipeline build --profile web_mix"""
+"""Allow running as: python -m pipeline build --profile web"""
 
 import sys
 from pathlib import Path

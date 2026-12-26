@@ -1,4 +1,4 @@
-"""Font mix pipeline - main package.
+"""OpenBionicFade pipeline - main package.
 
 Note: Import specific functions directly from submodules rather than using
 from pipeline import X to avoid circular imports.

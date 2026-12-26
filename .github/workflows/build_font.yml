@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       profile:
-        description: 'Profile to build (web_mix, mix_desktop, fade_only, fast_only)'
-        default: 'web_mix'
+        description: 'Profile to build (web, desktop, fade_only, fast_only)'
+        default: 'web'
         required: false
 
 permissions:
@@ -36,13 +36,13 @@ jobs:
           ls -l build/fonts/
           test -s build/fonts/Geist-Regular.ttf
           test -s build/fonts/Geist-Bold.ttf
-      - run: python -m pipeline build --profile web_mix
+      - run: python -m pipeline build --profile web
       - uses: actions/upload-artifact@v4
         with:
-          name: mix-font-web_mix
+          name: openbionicfade-web
           if-no-files-found: error
           path: |
-            build/fonts/Mix-web_mix.ttf
+            build/fonts/OpenBionicFade-web.ttf
             build/fonts/*.woff2
             build/fonts/*.ttf
             build/fonts/OFL.txt

@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Font Mix — 6 Settings</title>
+<title>OpenBionicFade — 6 Settings</title>
 <style>
   @font-face {
-    font-family: 'Mix';
-    src: url('../build/fonts/Mix-web_mix.ttf') format('truetype');
+    font-family: 'OpenBionicFade';
+    src: url('../build/fonts/OpenBionicFade-web.ttf') format('truetype');
     font-display: swap;
   }
-  @font-palette-values --mix-light {
-    font-family: 'Mix';
+  @font-palette-values --openbionicfade-light {
+    font-family: 'OpenBionicFade';
     base-palette: 0;
     override-colors: 0 rgb(30 30 30 / 0.45);
   }
-  @font-palette-values --mix-dark {
-    font-family: 'Mix';
+  @font-palette-values --openbionicfade-dark {
+    font-family: 'OpenBionicFade';
     base-palette: 0;
     override-colors: 0 rgb(224 224 224 / 0.45);
   }
@@ -24,7 +24,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; overflow-x: hidden; }
   body {
-    font-family: 'Mix', sans-serif;
+    font-family: 'OpenBionicFade', sans-serif;
     background: #f5f5f5;
     color: #202020;
     -webkit-font-smoothing: antialiased;
@@ -32,13 +32,13 @@
 
   .setting {
     padding: 48px 56px 56px;
-    font-palette: --mix-light;
+    font-palette: --openbionicfade-light;
     border-bottom: 1px solid #ddd;
   }
   .setting.dark {
     background: #111111;
     color: #e0e0e0;
-    font-palette: --mix-dark;
+    font-palette: --openbionicfade-dark;
     border-bottom-color: #333;
   }
   .setting .label {
@@ -57,7 +57,7 @@
   }
 
   /* Per-setting OpenType features (quoted tags — "calt" 1, not calt=1) */
-  .s-mix   { font-feature-settings: "calt" 1, "fast" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+  .s-openbionicfade   { font-feature-settings: "calt" 1, "fast" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
   .s-fade  { font-feature-settings: "calt" 1, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
   .s-fast  { font-feature-settings: "calt" 0, "fast" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
   .s-base  { font-feature-settings: "calt" 0, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
@@ -65,9 +65,9 @@
 </head>
 <body>
 
-  <!-- 1. Mix, light -->
-  <section class="setting s-mix">
-    <div class="label">1 · Mix — silent fade + fixation anchors (light)</div>
+  <!-- 1. OpenBionicFade, light -->
+  <section class="setting s-openbionicfade">
+    <div class="label">1 · OpenBionicFade — silent fade + fixation anchors (light)</div>
     <p class="phrase">the quick brown fox jumps over the lazy dog</p>
     <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
   </section>
@@ -93,9 +93,9 @@
     <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
   </section>
 
-  <!-- 5. Mix, dark -->
-  <section class="setting s-mix dark">
-    <div class="label">5 · Mix — silent fade + fixation anchors (dark)</div>
+  <!-- 5. OpenBionicFade, dark -->
+  <section class="setting s-openbionicfade dark">
+    <div class="label">5 · OpenBionicFade — silent fade + fixation anchors (dark)</div>
     <p class="phrase">the quick brown fox jumps over the lazy dog</p>
     <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
   </section>

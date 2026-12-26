@@ -1,4 +1,4 @@
-"""Build a Mix font from Geist Regular + Geist Bold masters.
+"""Build an OpenBionicFade font from Geist Regular + Geist Bold masters.
 
 Effects (no JavaScript, copy/search returns the typed string because the
 effects are pure OpenType substitutions to unencoded glyphs):
@@ -14,7 +14,7 @@ effects are pure OpenType substitutions to unencoded glyphs):
   first letter is skipped and the first *spoken* letter becomes the anchor.
 
 CLI:
-    python -m pipeline build --profile web_mix
+    python -m pipeline build --profile web
 """
 
 import argparse
@@ -31,14 +31,14 @@ FADE_ALPHA = 115  # CPAL entry 0 alpha (approx. 45%)
 FADE_RGB = (30, 30, 30)
 
 PROFILES = {
-    "web_mix": dict(silence=True, fix_feature="fast", colr=True,
-                    base="Mix", outfile="Mix-web_mix.ttf", woff2="Mix-Web.woff2"),
-    "mix_desktop": dict(silence=True, fix_feature="calt", colr=True,
-                        base="Mix", outfile="Mix.ttf", woff2=None),
+    "web": dict(silence=True, fix_feature="fast", colr=True,
+                    base="OpenBionicFade", outfile="OpenBionicFade-web.ttf", woff2="OpenBionicFade-Web.woff2"),
+    "desktop": dict(silence=True, fix_feature="calt", colr=True,
+                        base="OpenBionicFade", outfile="OpenBionicFade.ttf", woff2=None),
     "fade_only": dict(silence=True, fix_feature=None, colr=True,
-                      base="FadeOnly", outfile="FadeOnly.ttf", woff2=None),
+                      base="OpenBionicFadeFadeOnly", outfile="OpenBionicFadeFadeOnly.ttf", woff2=None),
     "fast_only": dict(silence=False, fix_feature="calt", colr=False,
-                      base="FastOnly", outfile="FastOnly.ttf", woff2=None),
+                      base="OpenBionicFadeFastOnly", outfile="OpenBionicFadeFastOnly.ttf", woff2=None),
 }
 
 
@@ -238,7 +238,7 @@ def _rename(font, family):
         font["name"].setName("Regular", 17, pid, eid, 0x0409)
 
 
-def build_font(profile="web_mix"):
+def build_font(profile="web"):
     cfg = PROFILES[profile]
     print(f"Building font profile: {profile} -> {cfg['outfile']}")
 
@@ -296,20 +296,20 @@ def build_font(profile="web_mix"):
 
 
 def main_cli():
-    """Command-line interface for the font mix pipeline."""
+    """Command-line interface for the OpenBionicFade pipeline."""
     parser = argparse.ArgumentParser(
-        description="Font mix pipeline: build, verify, phonics-eval, proof"
+        description="OpenBionicFade pipeline: build, verify, phonics-eval, proof"
     )
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
     build_parser = subparsers.add_parser("build", help="Build font for profile")
     build_parser.add_argument(
-        "--profile", choices=sorted(PROFILES), default="web_mix",
+        "--profile", choices=sorted(PROFILES), default="web",
         help="Output profile to build"
     )
 
     verify_parser = subparsers.add_parser("verify", help="Verify font structural QA")
-    verify_parser.add_argument("--profile", default="web_mix")
+    verify_parser.add_argument("--profile", default="web")
 
     phonics_parser = subparsers.add_parser("phonics-eval", help="Run phonics evaluation")
 

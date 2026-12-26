@@ -1,18 +1,18 @@
-## Font Mix 1.0.0
+## OpenBionicFade 1.0.0
 
 First release.
 
-Mix fades silent letters.
-Mix makes the first letter of each word bold.
+OpenBionicFade fades silent letters.
+OpenBionicFade makes the first letter of each word bold.
 Copy and search give the exact typed text.
 Letter widths do not change.
 
 Files in this release:
 
-- `Mix-web_mix.ttf` — for web pages. It has the `fast` feature.
-- `Mix.ttf` — for desktop computers. It has both effects in `calt`.
-- `FadeOnly.ttf` — pale silent letters only.
-- `FastOnly.ttf` — bold first letters only.
+- `OpenBionicFade-web.ttf` — for web pages. It has the `fast` feature.
+- `OpenBionicFade.ttf` — for desktop computers. It has both effects in `calt`.
+- `OpenBionicFadeFadeOnly.ttf` — pale silent letters only.
+- `OpenBionicFadeFastOnly.ttf` — bold first letters only.
 - `OFL.txt` — the Sil Open Font License for the font files.
 
 The font is based on Geist Regular and Geist Bold.

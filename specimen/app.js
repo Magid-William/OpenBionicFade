@@ -1,10 +1,10 @@
-// Font Mix Specimen - Application Control
+// OpenBionicFade Specimen - Application Control
 // This script only updates CSS font settings and text content.
 // It never modifies individual DOM letters.
 
 document.addEventListener('DOMContentLoaded', function() {
     // State
-    let mode = 'mix';          // 'mix' | 'fadeonly' | 'fastonly' | 'base'
+    let mode = 'full';          // 'full' | 'fadeonly' | 'fastonly' | 'base'
     let fadeAlpha = 50;        // slider value, 0-80 (%)
     let masterFade = true;     // checked: faded at slider alpha; unchecked: solid
     let fixationOn = true;     // toggles the "fast" feature where the mode has fixation
@@ -22,10 +22,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Which effects does the selected mode have?
     function modeHasSilence() {
-        return mode === 'mix' || mode === 'fadeonly';
+        return mode === 'full' || mode === 'fadeonly';
     }
     function modeHasFixation() {
-        return mode === 'mix' || mode === 'fastonly';
+        return mode === 'full' || mode === 'fastonly';
     }
 
     function apply() {
@@ -54,10 +54,10 @@ document.addEventListener('DOMContentLoaded', function() {
     function applyPalette(alpha) {
         const dark = document.body.classList.contains('dark');
         const rgb = dark ? '224 224 224' : '30 30 30';
-        const paletteName = dark ? '--mix-fade-dark' : '--mix-fade';
+        const paletteName = dark ? '--openbionicfade-fade-dark' : '--openbionicfade-fade';
         const paletteCss =
             '@font-palette-values ' + paletteName + ' {\n' +
-            "    font-family: 'Mix';\n" +
+            "    font-family: 'OpenBionicFade';\n" +
             '    base-palette: 0;\n' +
             '    override-colors: 0 rgb(' + rgb + ' / ' + alpha + ');\n' +
             '}';
