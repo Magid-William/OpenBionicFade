@@ -1,6 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 
 # Local scratch and debug scripts (not part of the project)
 check_*.py
