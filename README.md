@@ -176,6 +176,20 @@ Profiles:
 - `fade_only` builds `OpenBionicFadeFadeOnly.ttf`.
 - `fast_only` builds `OpenBionicFadeFastOnly.ttf`.
 
+## Generate markdown or SVG
+
+With the web font built, render any text in markdown (`**bold**` fixation
+prefixes, `*faded*` silent letters) or as a standalone SVG made of font
+outlines:
+
+```sh
+python -m pipeline generate "the quick brown fox"            # markdown
+python -m pipeline generate --format svg -o fox.svg "the quick brown fox"
+```
+
+With `--format both`, markdown goes to stdout and SVG to the `-o` file.
+With no text argument, the specimen pangram is generated.
+
 To see the specimen page, run `python start_server.py`.  
 Open `http://localhost:8080/specimen/index.html` in your browser.
 

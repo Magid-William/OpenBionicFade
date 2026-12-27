@@ -462,8 +462,14 @@ def build_font(profile="web"):
 
 def main_cli():
     """Command-line interface for the OpenBionicFade pipeline."""
+    # "generate" has its own argparse parser (pipeline.generate); hand the
+    # remaining argv straight to it instead of routing through this parser.
+    if len(sys.argv) > 1 and sys.argv[1] == "generate":
+        from .generate import main as generate_main
+
+        sys.exit(generate_main(sys.argv[2:]))
     parser = argparse.ArgumentParser(
-        description="OpenBionicFade pipeline: build, verify, phonics-eval, proof"
+        description="OpenBionicFade pipeline: build, verify, phonics-eval, proof, generate"
     )
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
