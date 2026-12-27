@@ -10,8 +10,9 @@ effects are pure OpenType substitutions to unencoded glyphs):
   in two selectable modes: ``fast`` bolds only the first letter of each
   word (first *spoken* letter when a word starts silently), while
   ``prop`` bolds the first ``bold_count(word_length)`` letters
-  (``ceil(length * 0.4)``, clamped so at least one letter stays regular;
-  see :func:`bold_count`). Desktop profiles append ``prop`` to ``calt``
+  (the text-vide fixation-point curve OpenBionic uses by default, at
+  ``fixationPoint = 3``; see :func:`bold_count`). Desktop profiles append
+  ``prop`` to ``calt``
   so proportional bolding is the default there. Word length is the run
   of letters as typed, silent letters included: a ``.dim`` glyph stays
   pale and consumes one fixation slot, so in "knight" proportional
@@ -25,7 +26,6 @@ import argparse
 import copy
 import string
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 # Add src to path for sibling module imports
@@ -51,40 +51,46 @@ PROFILES = {
                       base="OpenBionicFadeFastOnly", outfile="OpenBionicFadeFastOnly.ttf", woff2=None),
 }
 
-# Proportional bolding: bold the first ceil(length * BOLD_RATIO) letters of
-# each word. Exact-length calt rules are generated up to MAX_WORD_LENGTH;
-# longer words fall back to bold_count(MAX_WORD_LENGTH) (see _proportional_lines).
-BOLD_RATIO = 0.4
-MAX_WORD_LENGTH = 24
+# Proportional bolding follows text-vide's fixation-point curve at
+# fixationPoint=3 -- the value OpenBionic (built on text-vide) defaults to
+# in its config -- rather than a flat fraction. For a word length L the
+# number of non-bold trailing letters is the index of the first entry in
+# FIXATION_BOUNDARIES that is >= L, so bold_count(L) = L - that index
+# (and L - len(boundaries) beyond the last boundary). E.g. lengths 1-3
+# bold 1 letter, 4 bold 2, 5-6 bold 3, 20 ("internationalization") bold
+# 10. Source: https://github.com/Gumball12/text-vide/blob/main/HOW.md
+# (fixationPoint=3 row of FIXATION_BOUNDARY_LIST in getFixationLength.ts).
+# Exact-length calt rules are generated up to MAX_WORD_LENGTH; longer
+# words fall back to bold_count(MAX_WORD_LENGTH) (see _proportional_lines).
+FIXATION_BOUNDARIES = (
+    1, 2, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37,
+    39, 41, 43, 45, 47, 49,
+)
+MAX_WORD_LENGTH = 49
 
 
-def bold_count(length, ratio=BOLD_RATIO):
+def bold_count(length: int) -> int:
     """Number of leading letters to bold in a word of ``length`` letters.
 
-    Single source of truth for the proportional rule: ``ceil(length *
-    ratio)``, clamped to at least 1 and to at most ``length - 1`` so at
-    least one letter is never bolded. Length 1 is the one exception
-    (returns 1, preserving the previous first-letter behaviour for
-    single-letter words such as "a" and "I", where the two clamps
-    above cannot both hold).
+    Single source of truth for the proportional rule (see the table at
+    ``FIXATION_BOUNDARIES`` above): at least one letter is bolded and,
+    for length > 1, at least one letter stays regular. Length 1 returns
+    1 (single-letter words such as "a" and "I" are bolded whole), and
+    length <= 0 returns 0.
     """
     if length <= 0:
         return 0
-    if length == 1:
-        return 1
-    frac = Fraction(str(ratio))
-    if not 0 < frac < 1:
-        raise ValueError(f"ratio must be between 0 and 1, got {ratio!r}")
-    # Integer ceil(length * frac) without float rounding surprises.
-    count = -(-length * frac.numerator // frac.denominator)
-    return max(1, min(length - 1, count))
+    for non_bold, boundary in enumerate(FIXATION_BOUNDARIES):
+        if length <= boundary:
+            return max(1, length - non_bold)
+    return max(1, length - len(FIXATION_BOUNDARIES))
 
 
 def _bold_groups(max_length=MAX_WORD_LENGTH):
     """Map bold count -> word lengths producing it, longest lengths first.
 
-    Lengths sharing a bold count form one group (e.g. lengths 3, 4, 5 all
-    bold 2 at ratio 0.4); groups are emitted longest-first so a longer
+    Lengths sharing a bold count form one group (e.g. lengths 1, 2, 3 all
+    bold 1); groups are emitted longest-first so a longer
     word is claimed by its own rule before any shorter rule can match
     its prefix.
     """

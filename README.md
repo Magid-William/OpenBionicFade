@@ -2,9 +2,11 @@
 
 OpenBionicFade is a font for English text.  
 It shows silent letters in a pale color.  
-It bolds the first 40% of each word, rounded up  
-(`ceil(word length × 0.4)` letters, always leaving at least one letter plain;  
-words longer than 24 letters bold the first 10).  
+It bolds a fixation-point prefix of each word, following the length-dependent
+curve OpenBionic uses by default (text-vide `fixationPoint = 3` — 1 letter for
+words of 1–3 letters, about half the word beyond that, always leaving at
+least one letter plain except single-letter words; words longer than 49
+letters bold the first 25; see the [source table](https://github.com/Gumball12/text-vide/blob/main/HOW.md)).  
 Copy and search give the exact text that you type.  
 
 Letter widths do not change.  
@@ -47,7 +49,7 @@ Settings `5` and `6` use a dark background.
 ## 1. OpenBionicFade, light
 
 Silent letters are pale.  
-The first 40% (rounded up) of each word is bold.
+A fixation-point prefix of each word is bold (see the curve above).
 
 ![OpenBionicFade in light mode](assets/openbionicfade-light.jpg)
 
@@ -60,7 +62,7 @@ No letter is bold.
 
 ## 3. Fast only, light
 
-The first 40% (rounded up) of each word is bold.  
+A fixation-point prefix of each word is bold (see the curve above).  
 Silent letters have the normal color.
 
 ![Fast only in light mode](assets/openbionicfade-fast-light.jpg)
@@ -75,7 +77,7 @@ The text has the normal color and weight.
 ## 5. OpenBionicFade, dark
 
 Silent letters are pale.  
-The first 40% (rounded up) of each word is bold.  
+A fixation-point prefix of each word is bold (see the curve above).  
 The colors are correct on a dark background.
 
 ![OpenBionicFade in dark mode](assets/openbionicfade-dark.jpg)
@@ -126,7 +128,7 @@ body {
 Notes:
 
 - `"calt" 1` turns on the silent-letter fade.
-- `"prop" 1` turns on the proportional bolding (first 40% of each word).
+- `"prop" 1` turns on the proportional bolding (fixation-point prefix of each word).
 - `"fast" 1` turns on first-letter-only bolding instead.
 - Do not turn on both `"prop"` and `"fast"` (proportional wins).
 - Set a value to `0` to turn off that effect.

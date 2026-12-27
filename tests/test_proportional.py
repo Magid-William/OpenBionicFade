@@ -38,15 +38,29 @@ except ImportError:
 
 
 class BoldCountTest(unittest.TestCase):
+    # text-vide fixationPoint=3 curve (OpenBionic's default): bold count is
+    # length minus the index of the first boundary >= length in
+    # FIXATION_BOUNDARIES (see pipeline.build).
     TABLE = {
-        0: 0, 1: 1, 2: 1, 3: 2, 4: 2, 5: 2, 6: 3, 7: 3, 8: 4, 9: 4,
-        10: 4, 11: 5, 12: 5, 13: 6, 14: 6, 15: 6, 16: 7, 17: 7, 18: 8,
-        19: 8, 20: 8,
+        0: 0, 1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 3, 7: 4, 8: 4, 9: 5,
+        10: 5, 11: 6, 12: 6, 13: 7, 14: 7, 15: 8, 16: 8, 17: 9, 18: 9,
+        19: 10, 20: 10, 24: 12, 25: 13, 29: 15, 30: 15, 35: 18, 36: 18,
+        42: 21, 43: 22, 48: 24, 49: 25, 60: 35,
     }
 
     def test_table(self):
         for length, expected in self.TABLE.items():
             self.assertEqual(bold_count(length), expected, f"length {length}")
+
+    def test_boundaries(self):
+        # Every bucket edge from the plan, plus a length past the table.
+        expected = {
+            0: 0, 1: 1, 2: 1, 4: 2, 5: 3, 12: 6, 13: 7, 16: 8, 17: 9,
+            24: 12, 25: 13, 29: 15, 30: 15, 35: 18, 36: 18, 42: 21,
+            43: 22, 48: 24, 49: 25, 60: 35,
+        }
+        for length, count in expected.items():
+            self.assertEqual(bold_count(length), count, f"length {length}")
 
     def test_clamps(self):
         for length in range(2, 60):
@@ -54,15 +68,14 @@ class BoldCountTest(unittest.TestCase):
             self.assertGreaterEqual(count, 1)
             self.assertLessEqual(count, length - 1)  # never bold whole word
 
-    def test_negative_and_invalid_ratio(self):
+    def test_negative(self):
         self.assertEqual(bold_count(-3), 0)
-        with self.assertRaises(ValueError):
-            bold_count(5, ratio=1.5)
 
     def test_groups(self):
         groups = _bold_groups()
-        self.assertEqual(groups[2], [5, 4, 3])
-        self.assertEqual(groups[1], [2, 1])
+        self.assertEqual(groups[1], [3, 2, 1])
+        self.assertEqual(groups[2], [4])
+        self.assertEqual(groups[3], [6, 5])
         for lengths in groups.values():
             self.assertEqual(lengths, sorted(lengths, reverse=True))
 
@@ -75,7 +88,9 @@ class FeaGenerationTest(unittest.TestCase):
         self.assertIn("lookup FixationFirst", fea)
         self.assertIn("feature fast", fea)
         self.assertIn("feature prop", fea)
-        pos = {n: fea.index(f"# length {n}:") for n in (24, 10, 5, 2)}
+        pos = {n: fea.index(f"# length {n}:")
+               for n in (MAX_WORD_LENGTH, 24, 10, 5, 2)}
+        self.assertLess(pos[MAX_WORD_LENGTH], pos[24])
         self.assertLess(pos[24], pos[10])
         self.assertLess(pos[10], pos[5])
         self.assertLess(pos[5], pos[2])
@@ -135,33 +150,52 @@ class ShapingTest(unittest.TestCase):
         cases = {
             "a": ["a.fix"],  # single letter: bolded (see bold_count)
             "an": ["a.fix", "n"],
-            "the": ["t.fix", "h.fix", "e"],
-            "hello": ["h.fix", "e.fix", "l", "l", "o"],
-            "reading": ["r.fix", "e.fix", "a.fix", "d", "i", "n", "g"],
-            "international": ["international"[i] + ".fix" if i < 6 else c
+            "the": ["t.fix", "h", "e"],
+            "hello": ["h.fix", "e.fix", "l.fix", "l", "o"],
+            "reading": ["r.fix", "e.fix", "a.fix", "d.fix", "i", "n", "g"],
+            "international": ["international"[i] + ".fix" if i < 7 else c
                               for i, c in enumerate("international")],
-            "Hello": ["H.fix", "e.fix", "l", "l", "o"],
+            "Hello": ["H.fix", "e.fix", "l.fix", "l", "o"],
+            # 25 letters: exact rule now that the cap covers the FP3 table.
+            "abcdefghijklmnopqrstuvwxy": [
+                c + ".fix" if i < 13 else c
+                for i, c in enumerate("abcdefghijklmnopqrstuvwxy")],
         }
         for word, expected in cases.items():
             self.assertEqual(self.prop(word), expected, word)
 
+    def test_sample_sentence_prefixes(self):
+        # Smoke test: sample words and their OpenBionic (FP3) prefixes.
+        expected = {
+            "the": "t", "quick": "qui", "brown": "bro", "fox": "f",
+            "jumps": "jum", "over": "ov", "lazy": "la", "dog": "d",
+            "internationalization": "internatio", "is": "i", "a": "a",
+            "virtue": "vir", "knight": "kni", "walk": "wa", "sign": "si",
+            "psychology": "psych",
+        }
+        for word, prefix in expected.items():
+            shaped = self.prop(word)
+            self.assertEqual(len(shaped), len(word), word)
+            bolded = "".join(g[0] for g in shaped if g.endswith(".fix"))
+            self.assertEqual(bolded, prefix, word)
+
     def test_multiple_words_and_hyphen(self):
         self.assertEqual(
             self.prop("hello world"),
-            ["h.fix", "e.fix", "l", "l", "o", "space",
-             "w.fix", "o.fix", "r", "l", "d"])
+            ["h.fix", "e.fix", "l.fix", "l", "o", "space",
+             "w.fix", "o.fix", "r.fix", "l", "d"])
         self.assertEqual(
             self.prop("well-known"),
             ["w.fix", "e.fix", "l", "l", "hyphen",
-             "k.fix", "n.fix", "o", "w", "n"])
+             "k.fix", "n.fix", "o.fix", "w", "n"])
 
     def test_long_word_fallback(self):
-        word = "abcdefghijklmnopqrstuvwxy"  # 25 letters > cap
+        word = "abcdefghijklmnopqrstuvwxyz" * 3  # 78 letters > cap
         shaped = self.prop(word)
         self.assertEqual(
             sum(g.endswith(".fix") for g in shaped), bold_count(MAX_WORD_LENGTH))
         self.assertEqual(shaped[:3], ["a.fix", "b.fix", "c.fix"])
-        self.assertEqual(shaped[-1], "y")
+        self.assertEqual(shaped[-1], "z")
 
     def test_silent_letters_stay_dim(self):
         # knight: k/g/h dim; length 6 -> 3 slots, k.dim consumes the first,
