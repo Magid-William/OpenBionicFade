@@ -62,15 +62,23 @@
     margin: 0 0 20px;
     overflow-wrap: break-word;
   }
+  /* Weights rows form a table: fixed label column, aligned sample column. */
+  .weight-row {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+  }
   .weight-label {
     font-family: sans-serif;
     font-size: 13px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     opacity: 0.55;
-    margin-right: 18px;
+    flex: 0 0 200px;
+    text-align: right;
     white-space: nowrap;
   }
+  .weight-text { min-width: 0; }
 
   /* Header with download button (links to the latest GitHub release) */
   .site-header {
@@ -156,15 +164,15 @@
        so its contrast narrows toward Black (900 = no heavier master). -->
   <section class="setting s-openbionicfade">
     <div class="label">7 · Weights — Thin (100) to Black (900), fade + fixation (light)</div>
-    <p class="phrase" style="font-weight: 100"><span class="weight-label">Thin 100</span>Knight signs virtue: quick fox jumps</p>
-    <p class="phrase" style="font-weight: 200"><span class="weight-label">ExtraLight 200</span>Knight signs virtue: quick fox jumps</p>
-    <p class="phrase" style="font-weight: 300"><span class="weight-label">Light 300</span>Knight signs virtue: quick fox jumps</p>
-    <p class="phrase" style="font-weight: 400"><span class="weight-label">Regular 400</span>Knight signs virtue: quick fox jumps</p>
-    <p class="phrase" style="font-weight: 500"><span class="weight-label">Medium 500</span>Knight signs virtue: quick fox jumps</p>
-    <p class="phrase" style="font-weight: 600"><span class="weight-label">SemiBold 600</span>Knight signs virtue: quick fox jumps</p>
-    <p class="phrase" style="font-weight: 700"><span class="weight-label">Bold 700</span>Knight signs virtue: quick fox jumps</p>
-    <p class="phrase" style="font-weight: 800"><span class="weight-label">ExtraBold 800</span>Knight signs virtue: quick fox jumps</p>
-    <p class="phrase" style="font-weight: 900"><span class="weight-label">Black 900</span>Knight signs virtue: quick fox jumps</p>
+    <p class="phrase weight-row" style="font-weight: 100"><span class="weight-label">Thin 100</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 200"><span class="weight-label">ExtraLight 200</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 300"><span class="weight-label">Light 300</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 400"><span class="weight-label">Regular 400</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 500"><span class="weight-label">Medium 500</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 600"><span class="weight-label">SemiBold 600</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 700"><span class="weight-label">Bold 700</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 800"><span class="weight-label">ExtraBold 800</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 900"><span class="weight-label">Black 900</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
   </section>
 
 </body>
