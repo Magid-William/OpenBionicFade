@@ -3,13 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenBionicFade — 6 Settings</title>
+<title>OpenBionicFade — Settings &amp; Weights</title>
 <style>
-  @font-face {
-    font-family: 'OpenBionicFade';
-    src: url('../build/fonts/OpenBionicFade-web.ttf') format('truetype');
-    font-display: swap;
-  }
+  /* One face per weight, all under the same family name so CSS
+     font-weight selects the base weight. Regular keeps the historic
+     filename; the others insert -<Weight>. */
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 100; src: url('../build/fonts/OpenBionicFade-web-Thin.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 200; src: url('../build/fonts/OpenBionicFade-web-ExtraLight.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 300; src: url('../build/fonts/OpenBionicFade-web-Light.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 400; src: url('../build/fonts/OpenBionicFade-web.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 500; src: url('../build/fonts/OpenBionicFade-web-Medium.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 600; src: url('../build/fonts/OpenBionicFade-web-SemiBold.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 700; src: url('../build/fonts/OpenBionicFade-web-Bold.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 800; src: url('../build/fonts/OpenBionicFade-web-ExtraBold.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 900; src: url('../build/fonts/OpenBionicFade-web-Black.ttf') format('truetype'); font-display: swap; }
   @font-palette-values --openbionicfade-light {
     font-family: 'OpenBionicFade';
     base-palette: 0;
@@ -54,6 +61,15 @@
     line-height: 1.35;
     margin: 0 0 20px;
     overflow-wrap: break-word;
+  }
+  .weight-label {
+    font-family: sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-right: 18px;
+    white-space: nowrap;
   }
 
   /* Header with download button (links to the latest GitHub release) */
@@ -133,6 +149,22 @@
     <div class="label">6 · Base — no effects (dark)</div>
     <p class="phrase">the quick brown fox jumps over the lazy dog</p>
     <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 7. Weights, light: fade + proportional fixation at every weight.
+       The fixation prefix is drawn 300 heavier than the base weight,
+       so its contrast narrows toward Black (900 = no heavier master). -->
+  <section class="setting s-openbionicfade">
+    <div class="label">7 · Weights — Thin (100) to Black (900), fade + fixation (light)</div>
+    <p class="phrase" style="font-weight: 100"><span class="weight-label">Thin 100</span>Knight signs virtue: quick fox jumps</p>
+    <p class="phrase" style="font-weight: 200"><span class="weight-label">ExtraLight 200</span>Knight signs virtue: quick fox jumps</p>
+    <p class="phrase" style="font-weight: 300"><span class="weight-label">Light 300</span>Knight signs virtue: quick fox jumps</p>
+    <p class="phrase" style="font-weight: 400"><span class="weight-label">Regular 400</span>Knight signs virtue: quick fox jumps</p>
+    <p class="phrase" style="font-weight: 500"><span class="weight-label">Medium 500</span>Knight signs virtue: quick fox jumps</p>
+    <p class="phrase" style="font-weight: 600"><span class="weight-label">SemiBold 600</span>Knight signs virtue: quick fox jumps</p>
+    <p class="phrase" style="font-weight: 700"><span class="weight-label">Bold 700</span>Knight signs virtue: quick fox jumps</p>
+    <p class="phrase" style="font-weight: 800"><span class="weight-label">ExtraBold 800</span>Knight signs virtue: quick fox jumps</p>
+    <p class="phrase" style="font-weight: 900"><span class="weight-label">Black 900</span>Knight signs virtue: quick fox jumps</p>
   </section>
 
 </body>

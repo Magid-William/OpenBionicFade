@@ -91,6 +91,17 @@ The colors are correct on a dark background.
 
 ![Base font in dark mode](assets/openbionicfade-base-dark.jpg)
 
+## Weights
+
+Every setting also comes in nine weights, Thin (100) to Black (900),
+with the same fade and fixation treatment at each weight.
+The fixation prefix is drawn from the Geist master 300 heavier than
+the base weight, so its contrast narrows toward Black; at Black there
+is no heavier master, so the prefix looks the same as the rest of the
+word (the fade still applies).
+
+![All nine weights with fade and fixation](assets/openbionicfade-weights.png)
+
 # Installation
 
 ## For a web page
