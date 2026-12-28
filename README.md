@@ -96,6 +96,8 @@ The colors are correct on a dark background.
 ## For a web page
 
 1. Copy `OpenBionicFade-web.ttf` to your web server.
+   For a different base weight, copy that weight's file instead
+   (for example `OpenBionicFade-web-Light.ttf`).
 2. Copy `build/fonts/OFL.txt` to your web server.
 3. Add this code to your CSS:
 
@@ -104,6 +106,18 @@ The colors are correct on a dark background.
     font-family: 'OpenBionicFade';
     src: url('OpenBionicFade-web.ttf') format('truetype');
     font-display: swap;
+    font-weight: 400;
+}
+
+/* One @font-face per weight you ship, all under the same family name,
+   so CSS font-weight selects the base weight. Weights: Thin 100,
+   ExtraLight 200, Light 300, Regular 400, Medium 500, SemiBold 600,
+   Bold 700, ExtraBold 800, Black 900. For example: */
+@font-face {
+    font-family: 'OpenBionicFade';
+    src: url('OpenBionicFade-web-Light.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 300;
 }
 
 @font-palette-values --openbionicfade-light {
@@ -141,6 +155,16 @@ Notes:
    - `OpenBionicFade.ttf` gives both effects.
    - `OpenBionicFadeFadeOnly.ttf` gives pale silent letters only.
    - `OpenBionicFadeFastOnly.ttf` gives proportional bolding only.
+   - Every file above also comes in weights Thin, ExtraLight, Light,
+     Medium, SemiBold, Bold, ExtraBold, and Black, with `-<Weight>`
+     inserted before the extension (for example
+     `OpenBionicFade-Light.ttf`). Install the weights you want; they
+     group as one family with several styles.
+
+The fixation prefix is drawn from the Geist master 300 heavier than the
+base weight (Regular pairs with Bold), so the contrast stays similar at
+every weight. Black (900) has no heavier master, so at Black the
+fixation prefix looks the same as the rest of the word.
 2. Install the font file with your operating system:
    - Windows: right-click the file. Select "Install".
    - macOS: open the file. Select "Install Font".
@@ -158,8 +182,10 @@ You need Python 3.12 or later.
 You need the `fontTools` package.
 
 1. Clone this repository.
-2. Download Geist Regular and Geist Bold from the Geist project. See Acknowledgment.
-3. Put the two Geist files in the `build/fonts` folder.
+2. Download Geist from the Geist project. See Acknowledgment.
+3. Put the Geist `<Weight>.ttf` files you need in the `build/fonts`
+   folder (the release zip contains all nine weights; a build at weight
+   W also needs the Geist master 300 heavier, capped at Black).
 4. Set the `PYTHONPATH` variable to `src`:
    - Windows PowerShell: `$env:PYTHONPATH='src'`
    - Linux and macOS: `export PYTHONPATH=src`
@@ -175,6 +201,13 @@ Profiles:
 - `desktop` builds `OpenBionicFade.ttf` for desktop computers.
 - `fade_only` builds `OpenBionicFadeFadeOnly.ttf`.
 - `fast_only` builds `OpenBionicFadeFastOnly.ttf`.
+
+Add `--weight <Weight>` to build at a different base weight
+(`Thin`, `ExtraLight`, `Light`, `Regular`, `Medium`, `SemiBold`,
+`Bold`, `ExtraBold`, `Black`; default `Regular`), or `--weight All`
+to build every weight. Regular keeps the filenames above; other
+weights insert `-<Weight>` before the extension, for example
+`OpenBionicFade-web-Light.ttf`.
 
 ## Generate markdown or SVG
 
@@ -198,7 +231,7 @@ Open `http://localhost:8080/specimen/index.html` in your browser.
 OpenBionicFade uses two projects as masters and data sources.
 
 - Geist font — the base typeface for OpenBionicFade.  
-  Regular and Bold outlines come from Geist.  
+  Base and fixation outlines come from the Geist static weights.  
   Project: https://github.com/vercel/geist-font
 - CMUdict — the pronunciation dictionary of Carnegie Mellon University.  
   The dictionary file is in `data/cmudict-0.7b.txt`.  
