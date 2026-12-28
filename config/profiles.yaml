@@ -28,3 +28,19 @@ profile_fast_only:
   gsub_feature_map:
     silence: []
     fix: ["calt (prop)", "fast", "prop"]  # fixation only
+
+# Base weights (Geist static masters). Mirrors WEIGHTS in
+# src/pipeline/build.py, the source of truth. Every profile can be built
+# at every weight; Regular keeps the historic filenames above, other
+# weights insert "-<Weight>" before the extension. The .fix glyphs come
+# from the master 300 heavier (fix_weight), capped at Black.
+weights:
+  Thin:       {us_weight_class: 100, fix_weight: "Regular"}
+  ExtraLight: {us_weight_class: 200, fix_weight: "Medium"}
+  Light:      {us_weight_class: 300, fix_weight: "SemiBold"}
+  Regular:    {us_weight_class: 400, fix_weight: "Bold"}
+  Medium:     {us_weight_class: 500, fix_weight: "ExtraBold"}
+  SemiBold:   {us_weight_class: 600, fix_weight: "Black"}
+  Bold:       {us_weight_class: 700, fix_weight: "Black"}
+  ExtraBold:  {us_weight_class: 800, fix_weight: "Black"}
+  Black:      {us_weight_class: 900, fix_weight: "Black"}  # no heavier master; fixation is a no-op

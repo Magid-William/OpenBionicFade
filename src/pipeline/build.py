@@ -1,12 +1,18 @@
-"""Build an OpenBionicFade font from Geist Regular + Geist Bold masters.
+"""Build an OpenBionicFade font from Geist masters at a chosen weight.
+
+Every Geist static weight (Thin 100 .. Black 900) can be the base font;
+the ``.fix`` glyphs come from the master 300 heavier (capped at Black),
+so Regular still pairs with Bold exactly as before. Black has no heavier
+master, so at weight 900 ``.fix`` outlines equal the base outlines and
+fixation bolding is visually a no-op (the GSUB rules still run).
 
 Effects (no JavaScript, copy/search returns the typed string because the
 effects are pure OpenType substitutions to unencoded glyphs):
 
 * Silent letters -> ``<letter>.dim`` glyphs via contextual GSUB in ``calt``.
-  ``.dim`` glyphs are COLR v0 base glyphs whose single layer is the regular
+  ``.dim`` glyphs are COLR v0 base glyphs whose single layer is the base
   outline painted with CPAL palette entry 0 (bake alpha 115/255).
-* Fixation anchors -> ``<letter>.fix`` glyphs (Bold outline, Regular advance),
+* Fixation anchors -> ``<letter>.fix`` glyphs (heavier outline, base advance),
   in two selectable modes: ``fast`` bolds only the first letter of each
   word (first *spoken* letter when a word starts silently), while
   ``prop`` bolds the first ``bold_count(word_length)`` letters
@@ -20,6 +26,8 @@ effects are pure OpenType substitutions to unencoded glyphs):
 
 CLI:
     python -m pipeline build --profile web
+    python -m pipeline build --profile web --weight Light
+    python -m pipeline build --profile desktop --weight All
 """
 
 import argparse
@@ -50,6 +58,51 @@ PROFILES = {
     "fast_only": dict(silence=False, fix_in_calt="prop", fix_features=("fast", "prop"), colr=False,
                       base="OpenBionicFadeFastOnly", outfile="OpenBionicFadeFastOnly.ttf", woff2=None),
 }
+
+# Geist static weights available as base fonts, name -> OS/2 usWeightClass.
+# The .fix glyphs come from the master FIX_WEIGHT_OFFSET heavier, capped
+# at Black; see fix_weight_for. Regular (the historic default) pairs with
+# Bold, so existing Regular builds are unchanged.
+WEIGHTS = {
+    "Thin": 100,
+    "ExtraLight": 200,
+    "Light": 300,
+    "Regular": 400,
+    "Medium": 500,
+    "SemiBold": 600,
+    "Bold": 700,
+    "ExtraBold": 800,
+    "Black": 900,
+}
+FIX_WEIGHT_OFFSET = 300
+
+
+def fix_weight_for(weight):
+    """Name of the Geist master supplying the ``.fix`` outlines for ``weight``.
+
+    The master ``FIX_WEIGHT_OFFSET`` heavier, capped at the heaviest
+    available weight (Black). Black therefore maps to itself.
+    """
+    if weight not in WEIGHTS:
+        raise ValueError(f"Unknown weight: {weight!r} (expected one of {sorted(WEIGHTS)})")
+    target = min(max(WEIGHTS.values()), WEIGHTS[weight] + FIX_WEIGHT_OFFSET)
+    for name, wc in WEIGHTS.items():
+        if wc == target:
+            return name
+    raise AssertionError(f"no weight with usWeightClass {target}")  # unreachable
+
+
+def _weight_filename(filename, weight):
+    """Insert ``-<weight>`` before the extension, except for Regular.
+
+    Regular keeps the historic filenames (``OpenBionicFade.ttf``,
+    ``OpenBionicFade-web.ttf``); other weights become e.g.
+    ``OpenBionicFade-Light.ttf`` / ``OpenBionicFade-web-Light.ttf``.
+    """
+    if weight == "Regular":
+        return filename
+    stem, dot, ext = filename.rpartition(".")
+    return f"{stem}-{weight}.{ext}" if dot else f"{filename}-{weight}"
 
 # Proportional bolding follows text-vide's fixation-point curve at
 # fixationPoint=3 -- the value OpenBionic (built on text-vide) defaults to
@@ -311,8 +364,8 @@ def _fea(silence, fix_in_calt=None, fix_features=()):
     return "\n".join(lines)
 
 
-def _add_glyphs(font, bold):
-    """Append <letter>.dim (empty COLR base) and <letter>.fix (Bold outline)."""
+def _add_glyphs(font, fix_master):
+    """Append <letter>.dim (empty COLR base) and <letter>.fix (fix-master outline)."""
     from fontTools.ttLib.tables._g_l_y_f import Glyph
 
     order = list(font.getGlyphOrder())  # copy: getGlyphOrder() returns the live list
@@ -324,8 +377,8 @@ def _add_glyphs(font, bold):
     hmtx = font["hmtx"]
     new_names = []
     for ch in LETTERS:
-        if ch not in bold.getGlyphOrder():
-            raise ValueError(f"Bold master lacks glyph: {ch}")
+        if ch not in fix_master.getGlyphOrder():
+            raise ValueError(f"Fix master lacks glyph: {ch}")
 
         dim = Glyph()
         dim.numberOfContours = 0
@@ -333,14 +386,14 @@ def _add_glyphs(font, bold):
         hmtx[f"{ch}.dim"] = hmtx[ch]  # advance and lsb identical to base
         new_names.append(f"{ch}.dim")
 
-        fix = copy.deepcopy(bold["glyf"][ch])
+        fix = copy.deepcopy(fix_master["glyf"][ch])
         if fix.isComposite():
             # Deepcopy only carries component references (by glyph name).
-            # In this Regular-based font those names resolve to Regular
+            # In this base-weight font those names resolve to base-weight
             # component outlines, so composite letters (i, j in Geist)
-            # would silently stay regular weight. Expand the Bold
+            # would silently stay at the base weight. Expand the fix
             # outline to a simple glyph instead.
-            bold_glyf = bold["glyf"]
+            bold_glyf = fix_master["glyf"]
             coords, end_pts, flags = fix.getCoordinates(bold_glyf)
             expanded = Glyph()
             try:
@@ -356,7 +409,7 @@ def _add_glyphs(font, bold):
             expanded.recalcBounds(glyf)
             fix = expanded
         glyf[f"{ch}.fix"] = fix
-        # Bold outline, but advance/LSB from Regular so layout never changes.
+        # Fix-master outline, but advance/LSB from the base so layout never changes.
         hmtx[f"{ch}.fix"] = (hmtx[ch][0], hmtx[ch][1])
         new_names.append(f"{ch}.fix")
 
@@ -391,37 +444,67 @@ def _add_colr(font):
     )
 
 
-def _rename(font, family):
+def _rename(font, family, weight="Regular"):
+    """Set name/OS-2/head style metadata for ``family`` at ``weight``.
+
+    The family (IDs 1/16) stays the same for every weight so apps group
+    the files as one family with multiple styles; IDs 2/17 carry the
+    weight name. ``usWeightClass`` is set to the weight's class value,
+    and the bold bits (OS/2 fsSelection bit 5, head macStyle bit 0) are
+    set only at Bold and heavier; the regular bit (fsSelection bit 6)
+    only at Regular.
+    """
+    if weight not in WEIGHTS:
+        raise ValueError(f"Unknown weight: {weight!r} (expected one of {sorted(WEIGHTS)})")
     for plat_enc in ((3, 1), (1, 0)):
         pid, eid = plat_enc
         font["name"].setName(family, 1, pid, eid, 0x0409)
-        font["name"].setName("Regular", 2, pid, eid, 0x0409)
-        font["name"].setName(f"{family} Regular", 4, pid, eid, 0x0409)
-        font["name"].setName(f"{family}-Regular", 6, pid, eid, 0x0409)
+        font["name"].setName(weight, 2, pid, eid, 0x0409)
+        font["name"].setName(f"{family} {weight}", 4, pid, eid, 0x0409)
+        font["name"].setName(f"{family}-{weight}", 6, pid, eid, 0x0409)
         font["name"].setName(family, 16, pid, eid, 0x0409)
-        font["name"].setName("Regular", 17, pid, eid, 0x0409)
+        font["name"].setName(weight, 17, pid, eid, 0x0409)
+
+    wc = WEIGHTS[weight]
+    if "OS/2" in font:
+        font["OS/2"].usWeightClass = wc
+        fs_selection = font["OS/2"].fsSelection
+        # Bit 5 = bold, bit 6 = regular; clear both, then set as needed.
+        fs_selection &= ~(0x20 | 0x40)
+        if wc >= WEIGHTS["Bold"]:
+            fs_selection |= 0x20
+        elif wc == WEIGHTS["Regular"]:
+            fs_selection |= 0x40
+        font["OS/2"].fsSelection = fs_selection
+    if "head" in font:
+        # macStyle bit 0 is bold (bit 1 is italic, left untouched).
+        mac_style = font["head"].macStyle
+        mac_style = (mac_style & ~1) | (1 if wc >= WEIGHTS["Bold"] else 0)
+        font["head"].macStyle = mac_style
 
 
-def build_font(profile="web"):
+def build_font(profile="web", weight="Regular"):
     cfg = PROFILES[profile]
-    print(f"Building font profile: {profile} -> {cfg['outfile']}")
+    fix_weight = fix_weight_for(weight)  # also validates `weight`
+    outfile = _weight_filename(cfg["outfile"], weight)
+    print(f"Building font profile: {profile} (weight {weight}) -> {outfile}")
 
     from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
     from fontTools.ttLib import TTFont
 
     project_root = Path(__file__).parent.parent.parent
     fonts_dir = project_root / "build" / "fonts"
-    regular_path = fonts_dir / "Geist-Regular.ttf"
-    bold_path = fonts_dir / "Geist-Bold.ttf"
-    for p in (regular_path, bold_path):
+    base_path = fonts_dir / f"Geist-{weight}.ttf"
+    fix_path = fonts_dir / f"Geist-{fix_weight}.ttf"
+    for p in (base_path, fix_path):
         if not p.exists():
             raise FileNotFoundError(f"Missing master font: {p}")
 
-    font = TTFont(str(regular_path))
-    bold = TTFont(str(bold_path))
+    font = TTFont(str(base_path))
+    fix_master = TTFont(str(fix_path))
 
     print("  Adding .dim/.fix glyphs...")
-    _add_glyphs(font, bold)
+    _add_glyphs(font, fix_master)
 
     if cfg["colr"]:
         print("  Adding COLR v0 + CPAL...")
@@ -431,10 +514,10 @@ def build_font(profile="web"):
     addOpenTypeFeaturesFromString(
         font, _fea(cfg["silence"], cfg["fix_in_calt"], cfg["fix_features"]))
 
-    _rename(font, cfg["base"])
+    _rename(font, cfg["base"], weight)
     # fontTools recalculates glyph bounding boxes on save by default.
 
-    output_path = fonts_dir / cfg["outfile"]
+    output_path = fonts_dir / outfile
     font.save(str(output_path))
     print(f"  Saved: {output_path} ({output_path.stat().st_size} bytes)")
 
@@ -451,7 +534,7 @@ def build_font(profile="web"):
             ss.populate(glyphs=f2.getGlyphOrder())
             ss.subset(f2)
             f2.flavor = "woff2"
-            woff2_path = fonts_dir / cfg["woff2"]
+            woff2_path = fonts_dir / _weight_filename(cfg["woff2"], weight)
             f2.save(str(woff2_path))
             print(f"  Saved WOFF2: {woff2_path} ({woff2_path.stat().st_size} bytes)")
         except Exception as e:
@@ -478,6 +561,10 @@ def main_cli():
         "--profile", choices=sorted(PROFILES), default="web",
         help="Output profile to build"
     )
+    build_parser.add_argument(
+        "--weight", choices=[*WEIGHTS, "All"], default="Regular",
+        help="Base weight to build (default Regular); All builds every weight"
+    )
 
     verify_parser = subparsers.add_parser("verify", help="Verify font structural QA")
     verify_parser.add_argument("--profile", default="web")
@@ -490,7 +577,11 @@ def main_cli():
     args = parser.parse_args()
 
     if args.command == "build":
-        build_font(args.profile)
+        if args.weight == "All":
+            for weight in WEIGHTS:
+                build_font(args.profile, weight)
+        else:
+            build_font(args.profile, args.weight)
     elif args.command == "verify":
         print(f"Verifying font profile: {args.profile}")
         print("Running structural QA checks...")

@@ -22,10 +22,9 @@ data/geist_fonts/
 data/geist_fonts_v2/
 data/CMUdict-master/
 
-# Source master fonts (SIL Open Font License). Download Geist Regular
-# and Geist Bold to rebuild; built OpenBionicFade fonts are committed.
-build/fonts/Geist-Regular.ttf
-build/fonts/Geist-Bold.ttf
+# Source master fonts (SIL Open Font License). Download the Geist
+# weights to rebuild; built OpenBionicFade fonts are committed.
+build/fonts/Geist-*.ttf
 build/fonts/Geist\[wght\].ttf
 build/fonts/OpenBionicFade-Test.ttf
 build/fonts/OpenBionicFade*.woff2
